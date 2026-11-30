@@ -16,7 +16,7 @@ function [Y, yi, npk, pk_idx, pk_mag, pk_dist, ovf] = radar_rx(R, C, T, P) %#cod
 %   pk_dist : distance of each peak in metres
 %   ovf     : more than P.MAXPK peaks were found
 
-N  = 4096;
+N  = 2048;
 sc = 2^-P.shift;      % Y = R*conj(C) * 2^-shift  (binary point move in the rtl)
 
 R = cast(R, 'like', T.R);
@@ -42,7 +42,7 @@ for i = 1:N
 end
 
 %% 3) IFFT: bit-reversed in, natural out
-yi = cast(sdf_dit_ifft(cast(Y, 'like', T.ifft.x), T.ifft), 'like', T.yi);
+yi = cast(sdf_dit_ifft_2048(cast(Y, 'like', T.ifft.x), T.ifft), 'like', T.yi);
 
 %% 4) magnitude of every IFFT output sample
 mag = cast(zeros(N,1), 'like', T.mag);
